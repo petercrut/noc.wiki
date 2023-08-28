@@ -25,6 +25,7 @@ set ssh address=202.150.158.158/32,202.150.128.42/32 port=19887
 set api disabled=yes
 set winbox address=202.150.158.158/32,202.150.128.42/32 port=19882
 set api-ssl disabled=yes
+
 ```
 
 ## AUTOBACKUP
