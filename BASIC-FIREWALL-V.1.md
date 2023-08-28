@@ -13,6 +13,7 @@ add action=drop chain=forward comment=block-virus-ransomware dst-port=135-139,44
 add action=drop chain=forward dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=tcp
 add action=drop chain=forward comment=block-scanning protocol=tcp psd=21,3s,3,1
 add action=drop chain=forward protocol=udp psd=21,3s,3,1
+
 ```
 
 ## IP SERVICE
@@ -76,10 +77,12 @@ add dont-require-permissions=no name=comtronics-autobackup owner=cs5758 policy=f
     \n:log info message=\"+++++++++++++++++++++++++++++++++++++++++++++++++++++\";\r\
     \n\r\
     \n/tool e-mail send to=noc@com.net.id start-tls=yes subject=\"[Notification] : Backup Completed - \$[/system identity get name]\" body=\"Backup details : \$[/system clock get date] - \$[/system clock get time] \$fname1 & \$fname2.\""
+
 ```
 ### Autobackup Scheduler
 Run every 2 Weeks
 ```
 /system scheduler
 add interval=2w name=comtronics-autobackup on-event=comtronics-autobackup policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon start-date=apr/01/2020 start-time=02:00:00
+
 ```
