@@ -32,10 +32,10 @@ add action=drop chain=forward protocol=udp psd=21,3s,3,1
 /ip service
 set telnet disabled=yes
 set ftp disabled=yes
-set www address=202.150.158.158/32,202.150.128.42/32 port=8099
-set ssh address=202.150.158.158/32,202.150.128.42/32 port=19887
+set www disabled=yes
+set ssh address=202.150.158.158/32,202.150.128.42/32 port=19882
 set api disabled=yes
-set winbox address=202.150.158.158/32,202.150.128.42/32 port=19882
+set winbox address=202.150.158.158/32,202.150.128.42/32 port=24434
 set api-ssl disabled=yes
 
 ```
