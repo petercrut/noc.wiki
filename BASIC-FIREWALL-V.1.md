@@ -76,7 +76,6 @@ add dont-require-permissions=no name=comtronics-autobackup owner=cs5758 policy=f
     \n\r\
     \n/tool e-mail send to=noc@com.net.id start-tls=yes subject=\"[Notification] : Backup Completed - \$[/system identity get name]\" body=\"Backup details : \$[/system clock get date] - \$[/system clock get time] \$fname1 & \$fname2.\""
 ```
-
 ### Autobackup Scheduler
 Run every 2 Weeks
 ```
