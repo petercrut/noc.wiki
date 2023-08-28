@@ -1,7 +1,18 @@
 ## Firewall Filter
 ```
+/ip firewall address-list
+add address=202.150.158.158 list=allow-access-router
+add address=202.150.128.42 list=allow-access-router
+add address=202.150.128.65 list=allow-access-router
+add address=202.150.128.65 list=allow-access-router
+add address=202.150.128.166 list=allow-access-router
+
 /ip firewall filter
 add action=fasttrack-connection chain=forward comment=fast-track connection-state=established,related
+add action=accept chain=input comment=allow-connection-to-router src-address-list=allow-access-router
+add action=accept chain=input comment=allow-snmp protocol=udp dst-port=161
+add action=accept chain=input comment=allow-icmp protocol=icmp
+add action=drop disabled=yes chain=input comment=block-input-to-router
 add action=accept chain=forward comment=allow-established-related-connection connection-state=established,related
 add action=drop chain=forward comment=drop-invalid-connection connection-state=invalid log=yes log-prefix=invalid
 add action=accept chain=forward comment=allow-ftp-ssh-telnet-from-specific-address dst-port=21-23 protocol=tcp src-address-list=allow-ftp-ssh-telnet
