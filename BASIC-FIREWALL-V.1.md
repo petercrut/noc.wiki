@@ -28,6 +28,7 @@ set api-ssl disabled=yes
 ```
 
 ## AUTO BACKUP
+### Autobackup Script
 ```
 /system script
 add dont-require-permissions=no name=comtronics-autobackup owner=cs5758 policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon source="# Automated backup to external FTP Server\r\
@@ -74,8 +75,11 @@ add dont-require-permissions=no name=comtronics-autobackup owner=cs5758 policy=f
     \n:log info message=\"+++++++++++++++++++++++++++++++++++++++++++++++++++++\";\r\
     \n\r\
     \n/tool e-mail send to=noc@com.net.id start-tls=yes subject=\"[Notification] : Backup Completed - \$[/system identity get name]\" body=\"Backup details : \$[/system clock get date] - \$[/system clock get time] \$fname1 & \$fname2.\""
+```
 
-
+### Autobackup Scheduler
+Run every 2 Weeks
+```
 /system scheduler
 add interval=2w name=comtronics-autobackup on-event=comtronics-autobackup policy=ftp,reboot,read,write,policy,test,password,sniff,sensitive,romon start-date=apr/01/2020 start-time=02:00:00
 ```
