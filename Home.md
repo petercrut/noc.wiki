@@ -1,6 +1,7 @@
 Welcome to the noc wiki!
-```aasdasd
+```
+aasdasd
 adasdas
-adasd /```
-
+adasd
+```
 # asdasd
