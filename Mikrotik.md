@@ -1,5 +1,6 @@
 # BASIC FIREWALL
-`/ip firewall address-list
+```
+/ip firewall address-list
 add address=202.150.158.158 list=allow-access-router
 add address=202.150.128.42 list=allow-access-router
 /ip firewall filter
@@ -18,4 +19,4 @@ add action=drop chain=forward comment=block-virus-ransomware dst-port=135-139,44
 add action=drop chain=forward dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=tcp
 add action=drop chain=forward comment=block-scanning protocol=tcp psd=21,3s,3,1
 add action=drop chain=forward protocol=udp psd=21,3s,3,1
-`
+```
