@@ -8,7 +8,7 @@ add address=202.150.128.65 list=allow-access-router
 add address=202.150.128.166 list=allow-access-router
 
 /ip firewall filter
-add action=fasttrack-connection chain=forward comment=fast-track connection-state=established,related
+add action=fasttrack-connection disabled=yes chain=forward comment=fast-track connection-state=established,related
 add action=accept chain=input comment=allow-connection-to-router src-address-list=allow-access-router
 add action=accept chain=input comment=allow-snmp protocol=udp dst-port=161
 add action=accept chain=input comment=allow-icmp protocol=icmp
@@ -19,7 +19,10 @@ add action=accept chain=forward comment=allow-ftp-ssh-telnet-from-specific-addre
 add action=accept chain=forward dst-address-list=allow-ftp-ssh-telnet dst-port=21-23 protocol=tcp
 add action=drop chain=forward comment=block-bruteforce dst-port=21-23 protocol=tcp
 add action=drop chain=forward comment=block-smtp-spammers connection-limit=30,32 dst-port=25 limit=50,5:packet protocol=tcp
+add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=tcp src-address-list=allow-smb-rdp
 add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=udp src-address-list=allow-smb-rdp
+add action=accept chain=forward comment=allow-smb-rdp src-port=445,3389 protocol=tcp src-address-list=allow-smb-rdp
+add action=accept chain=forward comment=allow-smb-rdp src-port=445,3389 protocol=udp src-address-list=allow-smb-rdp
 add action=drop chain=forward comment=block-virus-ransomware dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=udp
 add action=drop chain=forward dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=tcp
 add action=drop chain=forward comment=block-scanning protocol=tcp psd=21,3s,3,1
