@@ -14,7 +14,7 @@ add action=accept chain=input comment=allow-snmp protocol=udp dst-port=161
 add action=accept chain=input comment=allow-icmp protocol=icmp
 add action=drop disabled=yes chain=input comment=block-input-to-router
 add action=accept chain=forward comment=allow-established-related-connection connection-state=established,related
-add action=drop chain=forward comment=drop-invalid-connection connection-state=invalid log=yes log-prefix=invalid
+add action=drop chain=forward comment=drop-invalid-connection connection-state=invalid
 add action=accept chain=forward comment=allow-ftp-ssh-telnet-from-specific-address dst-port=21-23 protocol=tcp src-address-list=allow-ftp-ssh-telnet
 add action=accept chain=forward dst-address-list=allow-ftp-ssh-telnet dst-port=21-23 protocol=tcp
 add action=drop chain=forward comment=block-bruteforce dst-port=21-23 protocol=tcp
