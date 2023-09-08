@@ -21,8 +21,8 @@ add action=drop chain=forward comment=block-bruteforce dst-port=21-23 protocol=t
 add action=drop chain=forward comment=block-smtp-spammers connection-limit=30,32 dst-port=25 limit=50,5:packet protocol=tcp
 add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=tcp src-address-list=allow-smb-rdp
 add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=udp src-address-list=allow-smb-rdp
-add action=accept chain=forward comment=allow-smb-rdp src-port=445,3389 protocol=tcp src-address-list=allow-smb-rdp
-add action=accept chain=forward comment=allow-smb-rdp src-port=445,3389 protocol=udp src-address-list=allow-smb-rdp
+add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=tcp dst-address-list=allow-smb-rdp
+add action=accept chain=forward comment=allow-smb-rdp dst-port=445,3389 protocol=udp dst-address-list=allow-smb-rdp
 add action=drop chain=forward comment=block-virus-ransomware dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=udp
 add action=drop chain=forward dst-port=135-139,445,2214,3389,5678,7533,20004 protocol=tcp
 add action=drop chain=forward comment=block-scanning protocol=tcp psd=21,3s,3,1
